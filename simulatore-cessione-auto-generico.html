@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulatore Cessione Autovettura — Studio Moccia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface-alt: #fafaf8;
+  --border: #e2e0db;
+  --border-light: #eeedea;
+  --text-primary: #1a1a1a;
+  --text-secondary: #5c5c5c;
+  --text-muted: #8a8a8a;
+  --accent: #2c3e50;
+  --accent-light: #34495e;
+  --brand-warm: #8c7357;
+  --brand-warm-light: #a0896c;
+  --radius: 8px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --green: #2e7d32;
+  --green-bg: #e8f5e9;
+  --red: #c62828;
+  --red-bg: #ffebee;
+  --yellow: #f57f17;
+  --yellow-bg: #fff8e1;
+  --blue: #1565c0;
+  --blue-bg: #e3f2fd;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* === HEADER === */
+.header {
+  text-align: center;
+  padding: 2rem 1.5rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-warm-light), var(--brand-warm), var(--brand-warm-light));
+}
+
+.header .logo-studio {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 0.75rem;
+}
+
+.header-branding {
+  margin-top: 0.75rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.header-branding .heart {
+  display: inline-block;
+  animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+.header h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.header .subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.header .norma-ref {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  color: var(--brand-warm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* === CARDS === */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.card-title .step-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* === FORM === */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+.form-group { display: flex; flex-direction: column; }
+
+.form-group.full-width { grid-column: 1 / -1; }
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.02em;
+}
+
+.form-group label .hint {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.form-group input,
+.form-group select {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-primary);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--brand-warm);
+  box-shadow: 0 0 0 3px rgba(140,115,87,0.12);
+}
+
+.form-group input[type="range"] {
+  padding: 0;
+  border: none;
+  accent-color: var(--brand-warm);
+  height: 6px;
+  margin-top: 0.5rem;
+}
+
+.form-group input[type="range"]:focus { box-shadow: none; }
+
+.range-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.range-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.range-labels {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Toggle */
+.toggle-group {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: none;
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.toggle-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.toggle-btn:hover:not(.active) {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+}
+
+/* === RISULTATI === */
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .results-grid { grid-template-columns: 1fr; }
+}
+
+.result-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  text-align: center;
+}
+
+.result-box.highlight {
+  border-color: var(--brand-warm-light);
+  background: linear-gradient(135deg, #faf8f5, #f5f0eb);
+}
+
+.result-box.positive { border-left: 3px solid var(--green); }
+.result-box.negative { border-left: 3px solid var(--red); }
+.result-box.neutral { border-left: 3px solid var(--blue); }
+.result-box.warning { border-left: 3px solid var(--yellow); }
+
+.result-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.result-value {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.result-value.positive { color: var(--green); }
+.result-value.negative { color: var(--red); }
+.result-value.warning { color: var(--yellow); }
+
+.result-detail {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* Esito finale */
+.esito-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.esito-card.esito-positivo { border-color: var(--green); background: var(--green-bg); }
+.esito-card.esito-negativo { border-color: var(--red); background: var(--red-bg); }
+.esito-card.esito-neutro { border-color: var(--blue); background: var(--blue-bg); }
+
+.esito-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.esito-summary {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.esito-summary strong { color: var(--text-primary); }
+
+/* Dettaglio tabella */
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin-top: 0.75rem;
+}
+
+.detail-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 2px solid var(--border);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.detail-table td {
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-primary);
+}
+
+.detail-table tr:last-child td { border-bottom: none; }
+
+.detail-table .val-right { text-align: right; font-weight: 600; }
+.detail-table .val-positive { color: var(--green); }
+.detail-table .val-negative { color: var(--red); }
+.detail-table .row-total { background: var(--surface-alt); font-weight: 700; }
+
+/* IVA Section */
+.iva-section {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+}
+
+/* === DISCLAIMER === */
+.disclaimer-fiscale {
+  background: var(--yellow-bg);
+  border: 1px solid #ffe082;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-top: 1.25rem;
+}
+
+.disclaimer-fiscale strong { color: var(--yellow); }
+
+.disclaimer-legal {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-top: 1.5rem;
+}
+
+.disclaimer-legal strong { color: var(--text-secondary); font-weight: 700; }
+
+.no-print { }
+@media print { .no-print { display: none !important; } }
+
+/* === FOOTER === */
+.footer-branding {
+  text-align: center;
+  padding: 1.5rem 0 1rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.footer-branding .heart {
+  display: inline-block;
+  animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+.footer-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.footer-link:hover { color: var(--accent-light); text-decoration: underline; }
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+
+/* Info tooltip */
+.info-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 16px;
+  cursor: help;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+  position: relative;
+}
+
+.info-icon:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 400;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  max-width: 280px;
+  white-space: normal;
+  z-index: 100;
+  line-height: 1.4;
+  box-shadow: var(--shadow-md);
+}
+
+/* Animation */
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scenario tabs */
+.scenario-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.scenario-tab {
+  flex: 1;
+  padding: 0.65rem 0.5rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: none;
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.scenario-tab.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.scenario-tab:hover:not(.active) {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+}
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="container" id="dashboardContent">
+
+  <!-- HEADER -->
+  <div class="header">
+    <img src="data:image/png;base64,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" alt="Studio Moccia" class="logo-studio" />
+    <h1>Simulatore Cessione Autovettura</h1>
+    <p class="subtitle">Calcolo imposte dirette e IVA per cessione veicoli aziendali</p>
+    <span class="norma-ref">Art. 164 TUIR · Art. 13 co. 5 DPR 633/72 · Circ. AE 47/2008</span>
+    <div class="header-branding">
+      Built with <span class="heart">❤️</span> by
+      <a href="https://www.linkedin.com/in/matteomoccia/" target="_blank" rel="noopener noreferrer" class="footer-link">Matteo Moccia</a>
+    </div>
+  </div>
+
+  <!-- STEP 1: DATI VEICOLO -->
+  <div class="card fade-in">
+    <div class="card-title"><span class="step-badge">1</span> Dati del veicolo</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Costo originario (€) <span class="info-icon" data-tip="Costo di acquisto del veicolo o costo sostenuto dal concedente nel leasing">?</span></label>
+        <input type="number" id="costoOriginario" value="30000" min="0" step="100" oninput="calcola()">
+      </div>
+      <div class="form-group">
+        <label>Tipo veicolo</label>
+        <select id="tipoVeicolo" onchange="calcola()">
+          <option value="auto" selected>Autovettura / Autocaravan</option>
+          <option value="moto">Motociclo</option>
+          <option value="ciclo">Ciclomotore</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Utilizzo veicolo <span class="info-icon" data-tip="Determina la % di deducibilità e il tetto di costo fiscale">?</span></label>
+        <select id="utilizzo" onchange="calcola()">
+          <option value="aziendale" selected>Aziendale generico (20%)</option>
+          <option value="promiscuo">Uso promiscuo dipendenti (70%)</option>
+          <option value="agente">Agente/rappresentante (80%)</option>
+          <option value="strumentale">Esclusivamente strumentale (100%)</option>
+          <option value="pubblico">Uso pubblico — taxi (100%)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tipo contratto <span class="info-icon" data-tip="Proprietà = acquisto diretto o finanziamento. Leasing = locazione finanziaria con opzione di riscatto.">?</span></label>
+        <select id="tipoContratto" onchange="calcola()">
+          <option value="proprieta" selected>Proprietà (acquisto / finanziamento)</option>
+          <option value="leasing">Leasing riscattato</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Anni ammortamento completati <span class="info-icon" data-tip="Numero di esercizi in cui è stato calcolato l'ammortamento civilistico">?</span></label>
+        <select id="anniAmm" onchange="calcola()">
+          <option value="0">0 (anno di acquisto, non completato)</option>
+          <option value="1">1 anno</option>
+          <option value="2" selected>2 anni</option>
+          <option value="3">3 anni</option>
+          <option value="4">4 anni (completato)</option>
+          <option value="5">5+ anni (completamente ammortizzato)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Primo anno dimezzato <span class="info-icon" data-tip="Art. 102 co. 2 TUIR: acquisto giu 2023 → primo anno dimezzato">?</span></label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" data-field="primoAnnoDim" data-val="si" onclick="toggleSelect(this)">Sì (standard)</button>
+          <button class="toggle-btn" data-field="primoAnnoDim" data-val="no" onclick="toggleSelect(this)">No</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>IVA detratta all'acquisto <span class="info-icon" data-tip="Determina la base imponibile IVA in sede di cessione (art. 13 co. 5 DPR 633/72). 40% = uso promiscuo standard.">?</span></label>
+        <select id="ivaDetratta" onchange="calcola()">
+          <option value="40" selected>40% (uso promiscuo standard)</option>
+          <option value="100">100% (strumentale / agenti / oggetto attività)</option>
+          <option value="0">0% (IVA interamente indetraibile)</option>
+        </select>
+      </div>
+      <div class="form-group" id="leasingFieldsContainer" style="display:none;">
+        <label>Canoni totali dovuti nel leasing (€) <span class="info-icon" data-tip="Per auto riscattate da leasing: rapporto canoni dedotti/totali (Circ. AE 47/2008 §5.2)">?</span></label>
+        <input type="number" id="canoniTotali" value="0" min="0" step="100" oninput="calcola()">
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: DATI CESSIONE -->
+  <div class="card fade-in">
+    <div class="card-title"><span class="step-badge">2</span> Scenario di cessione / uscita</div>
+    <div class="form-grid">
+      <div class="form-group full-width">
+        <label>Prezzo di cessione ipotizzato (€) <span class="info-icon" data-tip="Corrispettivo pattuito per la vendita del veicolo. Se restituzione in leasing/RFR: valore concordato con EdV.">?</span></label>
+        <input type="range" id="prezzoCessione" min="0" max="100000" step="500" value="20000" oninput="calcola()">
+        <div class="range-display">
+          <span class="range-labels">€ 0</span>
+          <span class="range-value" id="prezzoDisplay">€ 20.000</span>
+          <span class="range-labels">€ 100.000</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Debito residuo da estinguere (€) <span class="info-icon" data-tip="Rate rimanenti + eventuale maxirata/RFR. Mettere 0 se auto di proprietà senza debito.">?</span></label>
+        <input type="number" id="debitoResiduo" value="0" min="0" step="100" oninput="calcola()">
+      </div>
+      <div class="form-group">
+        <label>Penale estinzione anticipata (€) <span class="info-icon" data-tip="Eventuale penale contrattuale per chiusura anticipata del finanziamento/leasing. 0 se non applicabile.">?</span></label>
+        <input type="number" id="penaleEstinzione" value="0" min="0" step="10" oninput="calcola()">
+      </div>
+      <div class="form-group">
+        <label>Aliquota IRES/IRPEF (%)</label>
+        <select id="aliquotaImposta" onchange="calcola()">
+          <option value="24" selected>IRES 24%</option>
+          <option value="26">IRES 24% + IRAP ~2%</option>
+          <option value="43">IRPEF aliquota marginale 43%</option>
+          <option value="35">IRPEF aliquota marginale 35%</option>
+          <option value="23">IRPEF aliquota marginale 23%</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: RISULTATI -->
+  <div id="risultatiSection">
+
+    <!-- Scenario tabs -->
+    <div class="scenario-tabs no-print">
+      <button class="scenario-tab active" onclick="showScenario('sintesi')">Sintesi</button>
+      <button class="scenario-tab" onclick="showScenario('iidd')">Imposte Dirette</button>
+      <button class="scenario-tab" onclick="showScenario('iva')">IVA Cessione</button>
+      <button class="scenario-tab" onclick="showScenario('cassa')">Flusso di Cassa</button>
+    </div>
+
+    <!-- SINTESI -->
+    <div id="scenario-sintesi" class="card fade-in">
+      <div class="card-title"><span class="step-badge">3</span> Risultato complessivo</div>
+      <div class="results-grid">
+        <div class="result-box highlight">
+          <div class="result-label">Plusvalenza civilistica</div>
+          <div class="result-value" id="r_plusCivil">—</div>
+        </div>
+        <div class="result-box highlight">
+          <div class="result-label">Plusvalenza fiscale tassabile</div>
+          <div class="result-value" id="r_plusFiscale">—</div>
+          <div class="result-detail" id="r_coeffLabel">—</div>
+        </div>
+        <div class="result-box" id="r_iresBox">
+          <div class="result-label">Imposte sulla plusvalenza</div>
+          <div class="result-value" id="r_ires">—</div>
+          <div class="result-detail" id="r_iresDetail">—</div>
+        </div>
+        <div class="result-box" id="r_ivaBox">
+          <div class="result-label">IVA dovuta sulla cessione</div>
+          <div class="result-value" id="r_ivaDovuta">—</div>
+          <div class="result-detail" id="r_ivaDetail">—</div>
+        </div>
+        <div class="result-box" id="r_cassaBox">
+          <div class="result-label">Risultato netto di cassa</div>
+          <div class="result-value" id="r_cassa">—</div>
+          <div class="result-detail" id="r_cassaDetail">—</div>
+        </div>
+        <div class="result-box neutral">
+          <div class="result-label">Coefficiente fiscale</div>
+          <div class="result-value" id="r_coeff">—</div>
+          <div class="result-detail" id="r_coeffFormula">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPOSTE DIRETTE -->
+    <div id="scenario-iidd" class="card fade-in hidden">
+      <div class="card-title"><span class="step-badge">II.DD.</span> Dettaglio Imposte Dirette</div>
+      <table class="detail-table">
+        <thead>
+          <tr><th>Voce</th><th style="text-align:right">Importo</th></tr>
+        </thead>
+        <tbody id="tabellaIIDD"></tbody>
+      </table>
+    </div>
+
+    <!-- IVA -->
+    <div id="scenario-iva" class="card fade-in hidden">
+      <div class="card-title"><span class="step-badge">IVA</span> Dettaglio IVA Cessione</div>
+      <table class="detail-table">
+        <thead>
+          <tr><th>Voce</th><th style="text-align:right">Importo</th></tr>
+        </thead>
+        <tbody id="tabellaIVA"></tbody>
+      </table>
+    </div>
+
+    <!-- FLUSSO CASSA -->
+    <div id="scenario-cassa" class="card fade-in hidden">
+      <div class="card-title"><span class="step-badge">CASSA</span> Flusso di Cassa Netto</div>
+      <table class="detail-table">
+        <thead>
+          <tr><th>Voce</th><th style="text-align:right">Importo</th></tr>
+        </thead>
+        <tbody id="tabellaCassa"></tbody>
+      </table>
+    </div>
+
+    <!-- ESITO -->
+    <div class="esito-card" id="esitoCard">
+      <div class="esito-title" id="esitoTitle">—</div>
+      <div class="esito-summary" id="esitoSummary">Compila i dati per visualizzare l'esito.</div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER FISCALE -->
+  <div class="disclaimer-fiscale">
+    <strong>⚠ Avvertenza normativa.</strong>
+    Il calcolo del coefficiente fiscale (art. 164 co. 2 TUIR) si basa sul rapporto tra ammortamento fiscalmente dedotto e ammortamento complessivo, tenendo conto del doppio proporzionamento (tetto di costo + % di deducibilità). Per auto riscattate da leasing cedute nello stesso esercizio del riscatto, si applica il rapporto canoni dedotti/canoni totali (Circ. AE 47/2008 §5.2). Il trattamento IVA segue l'art. 13 co. 5 DPR 633/72. I risultati sono approssimazioni e non tengono conto di fattispecie particolari (super-ammortamenti, pro-rata IVA, regime del margine).
+  </div>
+
+  <!-- DISCLAIMER GENERICO -->
+  <div class="disclaimer-legal">
+    <strong>Avvertenza — Limitazione di responsabilità.</strong>
+    Il presente strumento è fornito a scopo esclusivamente informativo e di supporto operativo. Non costituisce consulenza professionale, parere legale, fiscale o finanziario. I risultati dipendono dalla correttezza e completezza dei dati inseriti dall'utilizzatore. L'autore declina ogni responsabilità per errori, omissioni o decisioni assunte sulla base delle risultanze dello strumento. Per valutazioni definitive si raccomanda di rivolgersi a un professionista abilitato.
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-branding">
+    Built with <span class="heart">❤️</span> by
+    <a href="https://www.linkedin.com/in/matteomoccia/" target="_blank" rel="noopener noreferrer" class="footer-link">Matteo Moccia</a>
+  </div>
+
+</div>
+
+<script>
+// Format number italian
+function fmtEur(n) {
+  if (n === null || isNaN(n)) return '—';
+  const sign = n < 0 ? '-' : '';
+  const abs = Math.abs(n);
+  return sign + '€ ' + abs.toLocaleString('it-IT', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+
+function fmtEur2(n) {
+  if (n === null || isNaN(n)) return '—';
+  const sign = n < 0 ? '-' : '';
+  const abs = Math.abs(n);
+  return sign + '€ ' + abs.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtPct(n) {
+  return (n * 100).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+}
+
+// Tetti fiscali
+function getTettoFiscale(tipo, utilizzo) {
+  if (utilizzo === 'strumentale' || utilizzo === 'pubblico') return Infinity;
+  if (tipo === 'auto') return utilizzo === 'agente' ? 25822.84 : 18075.99;
+  if (tipo === 'moto') return 4131.66;
+  if (tipo === 'ciclo') return 2065.83;
+  return 18075.99;
+}
+
+function getPctDeducibilita(utilizzo) {
+  switch(utilizzo) {
+    case 'aziendale': return 0.20;
+    case 'promiscuo': return 0.70;
+    case 'agente': return 0.80;
+    case 'strumentale': return 1.00;
+    case 'pubblico': return 1.00;
+    default: return 0.20;
+  }
+}
+
+// Toggle
+let toggleState = { primoAnnoDim: 'si' };
+
+function toggleSelect(btn) {
+  const field = btn.dataset.field;
+  const val = btn.dataset.val;
+  toggleState[field] = val;
+  btn.parentElement.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  calcola();
+}
+
+// Scenario tabs
+function showScenario(id) {
+  document.querySelectorAll('.scenario-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('[id^="scenario-"]').forEach(s => s.classList.add('hidden'));
+  document.getElementById('scenario-' + id).classList.remove('hidden');
+  event.target.classList.add('active');
+}
+
+// Leasing fields toggle
+function checkLeasingFields() {
+  const tipo = document.getElementById('tipoContratto').value;
+  document.getElementById('leasingFieldsContainer').style.display = tipo === 'leasing' ? 'flex' : 'none';
+}
+
+// Main calc
+function calcola() {
+  checkLeasingFields();
+
+  const costo = parseFloat(document.getElementById('costoOriginario').value) || 0;
+  const tipoV = document.getElementById('tipoVeicolo').value;
+  const utilizzo = document.getElementById('utilizzo').value;
+  const tipoContratto = document.getElementById('tipoContratto').value;
+  const anni = parseInt(document.getElementById('anniAmm').value) || 0;
+  const primoAnnoDim = toggleState.primoAnnoDim === 'si';
+  const ivaDetPct = parseFloat(document.getElementById('ivaDetratta').value) / 100;
+  const prezzo = parseFloat(document.getElementById('prezzoCessione').value) || 0;
+  const debito = parseFloat(document.getElementById('debitoResiduo').value) || 0;
+  const penale = parseFloat(document.getElementById('penaleEstinzione').value) || 0;
+  const aliquota = parseFloat(document.getElementById('aliquotaImposta').value) / 100;
+  const canoniTotali = parseFloat(document.getElementById('canoniTotali').value) || 0;
+
+  // Display prezzo
+  document.getElementById('prezzoDisplay').textContent = fmtEur(prezzo);
+
+  // Params
+  const coeffAmm = 0.25; // 25% per autovetture
+  const tetto = getTettoFiscale(tipoV, utilizzo);
+  const pctDed = getPctDeducibilita(utilizzo);
+  const costoFiscale = Math.min(costo, tetto);
+  const rapportoCosto = costo > 0 ? costoFiscale / costo : 0;
+
+  // Ammortamento civilistico
+  let ammCivilTotale = 0;
+  for (let i = 0; i < anni; i++) {
+    if (i === 0 && primoAnnoDim) {
+      ammCivilTotale += costo * coeffAmm * 0.5;
+    } else {
+      ammCivilTotale += costo * coeffAmm;
+    }
+  }
+  ammCivilTotale = Math.min(ammCivilTotale, costo);
+  const nbv = costo - ammCivilTotale;
+
+  // Ammortamento fiscale (su costo limitato × % deducibilità)
+  let ammFiscaleTotale = 0;
+  let ammSuCostoLimitato = 0;
+  for (let i = 0; i < anni; i++) {
+    let quotaBase;
+    if (i === 0 && primoAnnoDim) {
+      quotaBase = costoFiscale * coeffAmm * 0.5;
+    } else {
+      quotaBase = costoFiscale * coeffAmm;
+    }
+    ammSuCostoLimitato += quotaBase;
+    ammFiscaleTotale += quotaBase * pctDed;
+  }
+  ammSuCostoLimitato = Math.min(ammSuCostoLimitato, costoFiscale);
+  ammFiscaleTotale = Math.min(ammFiscaleTotale, costoFiscale * pctDed);
+
+  // Coefficiente fiscale (art. 164 co. 2 TUIR)
+  let coeffFiscale;
+  let coeffFormula;
+  if (tipoContratto === 'leasing' && ammCivilTotale === 0 && canoniTotali > 0) {
+    // Caso leasing riscattato senza ammortamenti (Circ. 47/2008)
+    const canoniDedotti = canoniTotali * rapportoCosto * pctDed;
+    coeffFiscale = canoniTotali > 0 ? canoniDedotti / canoniTotali : 0;
+    coeffFormula = 'Canoni dedotti / Canoni totali (Circ. 47/2008)';
+  } else {
+    coeffFiscale = ammCivilTotale > 0 ? ammFiscaleTotale / ammCivilTotale : 0;
+    coeffFormula = 'Amm. dedotto / Amm. complessivo';
+  }
+
+  // Plusvalenza
+  const plusCivil = prezzo - nbv;
+  const plusFiscale = plusCivil * coeffFiscale;
+  const impostaPlusvalore = plusFiscale > 0 ? plusFiscale * aliquota : 0;
+  // Se minusvalenza, la "deduzione fiscale" è proporzionale
+  const risparmiMinusvalore = plusFiscale < 0 ? Math.abs(plusFiscale) * aliquota : 0;
+
+  // IVA cessione (art. 13 co. 5 DPR 633/72)
+  const aliquotaIVA = 0.22;
+  let ivaCalc = {};
+  if (ivaDetPct === 0) {
+    // Regime del margine possibile o fuori campo
+    ivaCalc = {
+      regime: 'Fuori campo / Margine',
+      coeffScorporo: 0,
+      prezzoNetto: prezzo,
+      imponibile: 0,
+      fuoriCampo: prezzo,
+      ivaDovuta: 0,
+      note: 'IVA non detratta all\'acquisto → cessione fuori campo IVA o regime del margine (art. 36 DL 41/95)'
+    };
+  } else if (ivaDetPct === 1) {
+    // IVA detratta 100% → base imponibile piena
+    const netto = prezzo / (1 + aliquotaIVA);
+    const iva = prezzo - netto;
+    ivaCalc = {
+      regime: 'Imponibile piena',
+      coeffScorporo: 1 + aliquotaIVA,
+      prezzoNetto: netto,
+      imponibile: netto,
+      fuoriCampo: 0,
+      ivaDovuta: iva,
+      note: 'IVA detratta 100% → base imponibile = corrispettivo intero'
+    };
+  } else {
+    // IVA detratta parziale (40%) → art. 13 co. 5
+    const coeff = 1 + (aliquotaIVA * ivaDetPct);
+    const netto = prezzo / coeff;
+    const imponibile = netto * ivaDetPct;
+    const fuori = netto * (1 - ivaDetPct);
+    const iva = imponibile * aliquotaIVA;
+    ivaCalc = {
+      regime: 'Art. 13 co. 5 (base ridotta ' + (ivaDetPct * 100) + '%)',
+      coeffScorporo: coeff,
+      prezzoNetto: netto,
+      imponibile: imponibile,
+      fuoriCampo: fuori,
+      ivaDovuta: iva,
+      note: 'Coefficiente scorporo: 1 + (22% × ' + (ivaDetPct*100) + '%) = ' + coeff.toFixed(3)
+    };
+  }
+
+  // Flusso di cassa
+  const incassoCessione = prezzo;
+  const pagamentoDebito = debito;
+  const imposteNette = plusFiscale > 0 ? impostaPlusvalore : -risparmiMinusvalore;
+  // IVA: incasso lordo include IVA che va versata
+  const cassaNetto = incassoCessione - pagamentoDebito - penale - imposteNette - ivaCalc.ivaDovuta;
+
+  // === RENDER ===
+
+  // Sintesi
+  document.getElementById('r_plusCivil').textContent = fmtEur(Math.round(plusCivil));
+  document.getElementById('r_plusCivil').className = 'result-value ' + (plusCivil >= 0 ? '' : 'negative');
+
+  document.getElementById('r_plusFiscale').textContent = fmtEur(Math.round(plusFiscale));
+  document.getElementById('r_plusFiscale').className = 'result-value ' + (plusFiscale >= 0 ? '' : 'negative');
+  document.getElementById('r_coeffLabel').textContent = fmtPct(coeffFiscale) + ' della plusvalenza civilistica';
+
+  document.getElementById('r_ires').textContent = fmtEur(Math.round(plusFiscale > 0 ? impostaPlusvalore : -risparmiMinusvalore));
+  document.getElementById('r_ires').className = 'result-value ' + (plusFiscale > 0 ? 'negative' : 'positive');
+  document.getElementById('r_iresDetail').textContent = plusFiscale > 0
+    ? 'Da versare (aliquota ' + (aliquota*100) + '%)'
+    : plusFiscale < 0 ? 'Risparmio fiscale (aliquota ' + (aliquota*100) + '%)' : '—';
+
+  const iresBox = document.getElementById('r_iresBox');
+  iresBox.className = 'result-box ' + (plusFiscale > 0 ? 'negative' : plusFiscale < 0 ? 'positive' : 'neutral');
+
+  document.getElementById('r_ivaDovuta').textContent = fmtEur(Math.round(ivaCalc.ivaDovuta));
+  document.getElementById('r_ivaDetail').textContent = ivaCalc.regime;
+  document.getElementById('r_ivaBox').className = 'result-box ' + (ivaCalc.ivaDovuta > 0 ? 'warning' : 'neutral');
+
+  document.getElementById('r_cassa').textContent = fmtEur(Math.round(cassaNetto));
+  document.getElementById('r_cassa').className = 'result-value ' + (cassaNetto >= 0 ? 'positive' : 'negative');
+  document.getElementById('r_cassaDetail').textContent = cassaNetto >= 0 ? 'Liquidità positiva' : 'Esborso netto';
+  document.getElementById('r_cassaBox').className = 'result-box ' + (cassaNetto >= 0 ? 'positive' : 'negative');
+
+  document.getElementById('r_coeff').textContent = fmtPct(coeffFiscale);
+  document.getElementById('r_coeffFormula').textContent = coeffFormula;
+
+  // Tabella IIDD
+  let iidd = '';
+  iidd += tr('Costo originario', fmtEur2(costo));
+  iidd += tr('Tetto costo fiscale', tetto === Infinity ? 'Nessun limite' : fmtEur2(tetto));
+  iidd += tr('Costo fiscalmente rilevante', fmtEur2(costoFiscale));
+  iidd += tr('Rapporto costo fiscale/effettivo', fmtPct(rapportoCosto));
+  iidd += tr('% deducibilità', (pctDed * 100) + '%');
+  iidd += tr('Coefficiente ammortamento', (coeffAmm * 100) + '%');
+  iidd += trSep();
+  iidd += tr('Ammortamento civilistico totale', fmtEur2(ammCivilTotale));
+  iidd += tr('Ammortamento su costo limitato', fmtEur2(ammSuCostoLimitato));
+  iidd += tr('Ammortamento fiscalmente dedotto', fmtEur2(ammFiscaleTotale));
+  iidd += tr('<strong>Coefficiente fiscale</strong>', '<strong>' + fmtPct(coeffFiscale) + '</strong>');
+  iidd += trSep();
+  iidd += tr('Valore netto contabile', fmtEur2(nbv));
+  iidd += tr('Prezzo di cessione', fmtEur2(prezzo));
+  iidd += tr('Plusvalenza civilistica (a CE)', fmtEur2(plusCivil), plusCivil >= 0 ? '' : 'val-negative');
+  iidd += trTotal('Plusvalenza fiscale tassabile', fmtEur2(plusFiscale), plusFiscale >= 0 ? '' : 'val-negative');
+  iidd += trTotal('Variazione in diminuzione', fmtEur2(plusCivil - plusFiscale));
+  iidd += trSep();
+  iidd += trTotal('Imposte (' + (aliquota*100) + '%)', fmtEur2(plusFiscale > 0 ? impostaPlusvalore : -risparmiMinusvalore), plusFiscale > 0 ? 'val-negative' : 'val-positive');
+  document.getElementById('tabellaIIDD').innerHTML = iidd;
+
+  // Tabella IVA
+  let ivaTb = '';
+  ivaTb += tr('Regime applicato', ivaCalc.regime);
+  ivaTb += tr('% IVA detratta all\'acquisto', (ivaDetPct * 100) + '%');
+  ivaTb += tr('Aliquota IVA', '22%');
+  if (ivaCalc.coeffScorporo > 0) {
+    ivaTb += tr('Coefficiente di scorporo', ivaCalc.coeffScorporo.toFixed(3));
+  }
+  ivaTb += trSep();
+  ivaTb += tr('Corrispettivo lordo', fmtEur2(prezzo));
+  ivaTb += tr('Prezzo netto (scorporato)', fmtEur2(ivaCalc.prezzoNetto));
+  ivaTb += tr('Imponibile IVA', fmtEur2(ivaCalc.imponibile));
+  ivaTb += tr('Fuori campo art. 13 co. 5', fmtEur2(ivaCalc.fuoriCampo));
+  ivaTb += trTotal('IVA dovuta', fmtEur2(ivaCalc.ivaDovuta), ivaCalc.ivaDovuta > 0 ? 'val-negative' : '');
+  ivaTb += trSep();
+  ivaTb += tr('<em>Nota</em>', '<em>' + ivaCalc.note + '</em>');
+  document.getElementById('tabellaIVA').innerHTML = ivaTb;
+
+  // Tabella Cassa
+  let cassaTb = '';
+  cassaTb += tr('(+) Incasso cessione (lordo IVA)', fmtEur2(incassoCessione), 'val-positive');
+  cassaTb += tr('(−) Estinzione debito residuo', fmtEur2(pagamentoDebito), pagamentoDebito > 0 ? 'val-negative' : '');
+  if (penale > 0) {
+    cassaTb += tr('(−) Penale estinzione anticipata', fmtEur2(penale), 'val-negative');
+  }
+  cassaTb += tr('(−) IVA da versare', fmtEur2(ivaCalc.ivaDovuta), ivaCalc.ivaDovuta > 0 ? 'val-negative' : '');
+  if (plusFiscale > 0) {
+    cassaTb += tr('(−) Imposte su plusvalenza', fmtEur2(impostaPlusvalore), 'val-negative');
+  } else if (plusFiscale < 0) {
+    cassaTb += tr('(+) Risparmio fiscale minusvalenza', fmtEur2(risparmiMinusvalore), 'val-positive');
+  }
+  cassaTb += trTotal('RISULTATO NETTO DI CASSA', fmtEur2(cassaNetto), cassaNetto >= 0 ? 'val-positive' : 'val-negative');
+  document.getElementById('tabellaCassa').innerHTML = cassaTb;
+
+  // Esito
+  const esitoCard = document.getElementById('esitoCard');
+  const esitoTitle = document.getElementById('esitoTitle');
+  const esitoSummary = document.getElementById('esitoSummary');
+
+  esitoCard.className = 'esito-card';
+  if (cassaNetto >= 0 && (plusFiscale <= 0 || impostaPlusvalore < 2000)) {
+    esitoCard.classList.add('esito-positivo');
+    esitoTitle.textContent = '✅ Operazione sostenibile';
+  } else if (cassaNetto < -5000 || impostaPlusvalore > 5000) {
+    esitoCard.classList.add('esito-negativo');
+    esitoTitle.textContent = '⚠️ Operazione onerosa';
+  } else {
+    esitoCard.classList.add('esito-neutro');
+    esitoTitle.textContent = 'ℹ️ Operazione con impatto moderato';
+  }
+
+  let summary = '';
+  summary += 'La cessione a <strong>' + fmtEur(prezzo) + '</strong> genera una plusvalenza civilistica di <strong>' + fmtEur(Math.round(plusCivil)) + '</strong>';
+  summary += ', di cui tassabile solo <strong>' + fmtEur(Math.round(plusFiscale)) + '</strong>';
+  summary += ' (coefficiente fiscale <strong>' + fmtPct(coeffFiscale) + '</strong>). ';
+  if (impostaPlusvalore > 0) {
+    summary += 'Le imposte ammontano a circa <strong>' + fmtEur(Math.round(impostaPlusvalore)) + '</strong>. ';
+  }
+  if (ivaCalc.ivaDovuta > 0) {
+    summary += 'IVA da versare: <strong>' + fmtEur(Math.round(ivaCalc.ivaDovuta)) + '</strong>. ';
+  }
+  if (debito > 0) {
+    summary += 'Tenendo conto dell\'estinzione del debito residuo (' + fmtEur(debito) + ')';
+    if (penale > 0) summary += ' e della penale (' + fmtEur(penale) + ')';
+    summary += ', il risultato netto di cassa è <strong>' + fmtEur(Math.round(cassaNetto)) + '</strong>.';
+  }
+  esitoSummary.innerHTML = summary;
+}
+
+// Table helpers
+function tr(label, value, cls) {
+  return '<tr><td>' + label + '</td><td class="val-right ' + (cls||'') + '">' + value + '</td></tr>';
+}
+function trTotal(label, value, cls) {
+  return '<tr class="row-total"><td>' + label + '</td><td class="val-right ' + (cls||'') + '">' + value + '</td></tr>';
+}
+function trSep() {
+  return '<tr><td colspan="2" style="padding:0.25rem;border:none;"></td></tr>';
+}
+
+// Reset
+// Init
+document.addEventListener('DOMContentLoaded', calcola);
+</script>
+</body>
+</html>
